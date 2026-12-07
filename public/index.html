@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dummy Merchant Co — Apple Pay Demo</title>
+  <link rel="stylesheet" href="style.css" />
+  <!-- Apple's official button styling library -->
+  <style>
+    .apple-pay-button {
+      display: inline-block;
+      -webkit-appearance: -apple-pay-button;
+      -apple-pay-button-type: buy;
+      -apple-pay-button-style: black;
+      width: 200px;
+      height: 44px;
+      cursor: pointer;
+    }
+    @supports not (-webkit-appearance: -apple-pay-button) {
+      .apple-pay-button {
+        appearance: none;
+        background: black;
+        color: white;
+        border-radius: 6px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header>
+      <h1>Dummy Merchant Co.</h1>
+      <p class="subtitle">A learning sandbox for the Apple Pay on the Web integration flow</p>
+    </header>
+
+    <main>
+      <div class="product-card">
+        <div class="product-image">📦</div>
+        <h2>Widget, Deluxe Edition</h2>
+        <p class="price">$49.00</p>
+        <p class="product-desc">
+          Not a real product. This checkout exists only to exercise the Apple
+          Pay JS flow end to end.
+        </p>
+
+        <div id="apple-pay-container">
+          <!-- Populated by script.js only if ApplePaySession is supported
+               (Safari on a device with a card in Wallet). On any other
+               browser you'll see the fallback message instead. -->
+        </div>
+      </div>
+
+      <section class="status-panel">
+        <h3>What's happening under the hood</h3>
+        <ol id="flow-log">
+          <li class="pending">Waiting for you to tap the button…</li>
+        </ol>
+      </section>
+
+      <section class="notes">
+        <h3>Reality check</h3>
+        <p>
+          This button will only actually render in Safari, and will only
+          complete a real transaction once this site is served over HTTPS
+          from a domain registered to a real Apple Merchant ID with valid
+          certificates. Until then, the server simulates Apple's merchant
+          session response so you can see and test the full client/server
+          flow. See <code>README.md</code> for what it takes to go live.
+        </p>
+      </section>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

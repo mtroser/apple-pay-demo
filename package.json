@@ -1,0 +1,12 @@
+{
+  "name": "apple-pay-dummy-merchant",
+  "version": "1.0.0",
+  "description": "A dummy Apple Pay merchant site for learning/demo purposes — implements the full client + server flow from Apple's Merchant Integration Guide, with clear markers for where real Apple Developer credentials plug in.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2"
+  }
+}
